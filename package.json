@@ -21,6 +21,24 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/macmac08082002/vektorscan-mcp.git"
+  },
+  "homepage": "https://github.com/macmac08082002/vektorscan-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "security-audit",
+    "honeypot-detector",
+    "solana",
+    "base",
+    "ethereum",
+    "ai-agent"
+  ],
+  "author": "macmac08082002",
+  "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.14.0",
     "tsx": "^4.19.3",

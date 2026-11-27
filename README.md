@@ -34,7 +34,7 @@ npx vektorscan-mcp
 
 ### Option B: Local Build
 ```bash
-git clone https://github.com/vektorzero/vektorscan-mcp.git
+git clone https://github.com/macmac08082002/vektorscan-mcp.git
 cd vektorscan-mcp
 npm install
 npm run build
