@@ -1,0 +1,10 @@
+# Smithery configuration for VektorScan MCP Server
+# https://smithery.ai
+startCommand:
+  type: stdio
+  config:
+    command: "node"
+    args:
+      - "dist/index.js"
+    env:
+      VEKTORSCAN_API_URL: "https://vektorscan-x402.vektorscan-x402.workers.dev"
