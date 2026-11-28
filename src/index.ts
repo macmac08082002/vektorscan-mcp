@@ -8,12 +8,14 @@ import {
 import { VektorScanClient } from "./api-client.js";
 import { TOOLS, executeTool } from "./tools.js";
 
+export const SERVER_VERSION = "1.0.1";
+
 async function main() {
   const client = new VektorScanClient();
   const server = new Server(
     {
       name: "vektorscan-mcp",
-      version: "1.0.0",
+      version: SERVER_VERSION,
     },
     {
       capabilities: {
@@ -57,7 +59,9 @@ async function main() {
 
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("VektorScan MCP Server running on stdio (connected to live production API)");
+  console.error(
+    `VektorScan MCP Server v${SERVER_VERSION} running on stdio (API: ${client.getBaseUrl()})`
+  );
 }
 
 main().catch((err) => {

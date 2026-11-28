@@ -1,4 +1,6 @@
-export const DEFAULT_PRODUCTION_URL = "https://vektorscan-x402.vektorscan-x402.workers.dev";
+export const DEFAULT_PRODUCTION_URL = "https://api.ecosy.pro";
+const REQUEST_TIMEOUT_MS = 20_000;
+const USER_AGENT = "vektorscan-mcp/1.0.1";
 
 export interface TokenSummaryParams {
   chain: string;
@@ -15,7 +17,11 @@ export class VektorScanClient {
   private baseUrl: string;
 
   constructor(baseUrl?: string) {
-    this.baseUrl = (baseUrl || process.env.VEKTORSCAN_API_URL || DEFAULT_PRODUCTION_URL).replace(/\/+$/, "");
+    this.baseUrl = (
+      baseUrl ||
+      process.env.VEKTORSCAN_API_URL ||
+      DEFAULT_PRODUCTION_URL
+    ).replace(/\/+$/, "");
   }
 
   getBaseUrl(): string {
@@ -30,8 +36,10 @@ export class VektorScanClient {
     const res = await fetch(url.toString(), {
       method: "GET",
       headers: {
-        "Accept": "application/json",
+        Accept: "application/json",
+        "User-Agent": USER_AGENT,
       },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     const body = (await res.json().catch(() => null)) as any;
@@ -53,7 +61,8 @@ export class VektorScanClient {
     url.searchParams.set("address", params.address.trim());
 
     const headers: Record<string, string> = {
-      "Accept": "application/json",
+      Accept: "application/json",
+      "User-Agent": USER_AGENT,
     };
 
     if (params.paymentSignature) {
@@ -64,6 +73,7 @@ export class VektorScanClient {
     const res = await fetch(url.toString(), {
       method: "GET",
       headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     const paymentRequiredHeader = res.headers.get("PAYMENT-REQUIRED");
@@ -75,7 +85,8 @@ export class VektorScanClient {
       return {
         status: "payment_required",
         statusCode: 402,
-        instruction: "VektorScan full token security audit requires an x402 micropayment of $0.02 USDC. Send 0.02 USDC to either the Base or Solana treasury wallet listed below, then pass the signed transaction payload via payment_signature to unlock the full 0-100 audit report.",
+        instruction:
+          "VektorScan full token security audit requires an x402 micropayment of $0.02 USDC. Send 0.02 USDC to either the Base or Solana treasury wallet listed below, then pass the signed transaction payload via payment_signature to unlock the full 0-100 audit report.",
         priceUsd: "$0.02 USDC",
         priceAtomic: "20000",
         treasuryWallets: {

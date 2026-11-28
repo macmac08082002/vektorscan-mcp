@@ -1,10 +1,20 @@
-# Smithery configuration for VektorScan MCP Server
-# https://smithery.ai
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
 startCommand:
   type: stdio
-  config:
-    command: "node"
-    args:
-      - "dist/index.js"
-    env:
-      VEKTORSCAN_API_URL: "https://vektorscan-x402.vektorscan-x402.workers.dev"
+  configSchema:
+    type: object
+    properties:
+      vektorscanApiUrl:
+        type: string
+        default: "https://api.ecosy.pro"
+        description: "Base URL for the VektorScan x402 API (defaults to https://api.ecosy.pro)."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        VEKTORSCAN_API_URL: config.vektorscanApiUrl || "https://api.ecosy.pro"
+      }
+    })
+  exampleConfig:
+    vektorscanApiUrl: "https://api.ecosy.pro"
